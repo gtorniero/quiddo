@@ -26,7 +26,7 @@ export const PAGINAS: Record<'/' | '/criar' | '/jogar' | '/precos' | '/privacida
   },
   '/criar': {
     titulo: 'Criar quiz online grátis para jogar ao vivo · Quiddo',
-    descricao: 'Monte o seu quiz em minutos: perguntas de múltipla escolha ou verdadeiro ou falso, imagens, modo do evento e visual do jogo. Grátis até 10 pessoas.',
+    descricao: 'Monte o seu quiz em minutos: perguntas de múltipla escolha ou verdadeiro ou falso, imagens, modo do evento e visual do jogo. Grátis até 20 pessoas.',
     atualizado: '2026-11-14',
   },
   '/jogar': {
@@ -36,7 +36,7 @@ export const PAGINAS: Record<'/' | '/criar' | '/jogar' | '/precos' | '/privacida
   },
   '/precos': {
     titulo: 'Planos e preços do quiz ao vivo · Quiddo',
-    descricao: `Grátis até 10 pessoas. Premium (Anual R$ ${curto(PRECOS.anual)} ou Mensal R$ ${curto(PRECOS.mensal)}) ou Passe 7 dias de R$ ${curto(PRECOS.semana)}: até 200 pessoas e a sua marca.`,
+    descricao: `Grátis até 20 pessoas. Premium (Anual R$ ${curto(PRECOS.anual)} ou Mensal R$ ${curto(PRECOS.mensal)}) ou Passe 7 dias de R$ ${curto(PRECOS.semana)}: até 60 pessoas e a sua marca.`,
     atualizado: '2026-11-14',
   },
   '/privacidade': {
@@ -49,10 +49,10 @@ export const PAGINAS: Record<'/' | '/criar' | '/jogar' | '/precos' | '/privacida
 // ---------- home ----------
 
 export const HOME = {
-  selo: 'Grátis até 10 pessoas · sem cadastro',
+  selo: 'Grátis até 20 pessoas · sem cadastro',
   h1: 'Crie o seu quiz e jogue ao vivo com a turma toda.',
   intro: 'Escreva as suas perguntas, mostre a sala no telão, no projetor ou no computador, e a turma joga pelo celular. Quem acerta mais rápido ganha mais pontos, o ranking sobe a cada rodada e o pódio vira foto.',
-  mini: 'Funciona no celular, sem baixar app. Grátis até 10 pessoas; nos planos, até 200 e com a sua marca.',
+  mini: 'Funciona no celular, sem baixar app. Grátis até 20 pessoas; nos planos, até 60 e com a sua marca.',
   passos: [
     ['Escreva as perguntas', 'Múltipla escolha ou verdadeiro ou falso, com imagem se quiser.'],
     ['Abra a sala na tela principal', 'No telão, no projetor ou no computador aparecem um código e um QR. A turma entra pelo celular, escolhe um bicho e um apelido.'],
@@ -64,7 +64,7 @@ export const HOME = {
     ['Personagens', '20 bichos do Brasil com boné, coroa, óculos e mais. Cada um monta o seu.'],
     ['Sorteio de prêmios', 'Entre todos ou só entre quem pontuou, com roleta no telão.'],
     ['Sua marca', 'Logo e cor da empresa ou da escola na tela e nos celulares, no Passe e no Premium.'],
-    ['Até 200 pessoas nos planos pagos', 'Até 10 no gratuito. A turma entra pelo navegador, sem cadastro e sem app.'],
+    ['Até 60 pessoas nos planos pagos', 'Até 20 no gratuito. A turma entra pelo navegador, sem cadastro e sem app.'],
   ],
   ocasioes: [
     ['festas', 'Festa e aniversário', 'Quem conhece melhor o aniversariante, Natal em família, churrasco.'],
@@ -103,7 +103,7 @@ export function criarHtml() {
   return `<section class="panel prose"><h1>Criar meu quiz</h1>
     <p>Monte o seu quiz ao vivo em poucos minutos, de graça e sem cadastro. Escolha o modo do evento (Corporativo, Amigos & família ou Escola), o visual do jogo e o tempo de cada pergunta, escreva perguntas de múltipla escolha ou de verdadeiro ou falso e abra a sala.</p>
     <ol><li>${esc(HOME.passos[0][1])}</li><li>${esc(HOME.passos[1][1])}</li><li>${esc(HOME.passos[2][1])}</li></ol>
-    <p>A sala grátis vai até 10 pessoas. Para turmas maiores, veja os <a href="/precos" data-link>planos para até 200 pessoas</a>. Precisa de ideias? Use as <a href="/guias" data-link>perguntas prontas dos guias</a>.</p></section>`;
+    <p>A sala grátis vai até 20 pessoas. Para turmas maiores, veja os <a href="/precos" data-link>planos para até 60 pessoas</a>. Precisa de ideias? Use as <a href="/guias" data-link>perguntas prontas dos guias</a>.</p></section>`;
 }
 
 export function jogarHtml() {
@@ -146,10 +146,10 @@ export function perguntasPlanos(e: PrecosEstado): [string, string][] {
   const m = semCentavos(e.preco('mensal')), a = semCentavos(e.preco('anual')), s = semCentavos(e.preco('semana'));
   return [
     ['O que muda entre Mensal e Anual?', `É a mesma assinatura, com exatamente os mesmos benefícios. Você escolhe pagar R$ ${m} por mês ou R$ ${a} por ano${e.temAnual ? ` (equivale a R$ ${anualPorMes(e)} por mês)` : ''}. Nos dois, os créditos de IA são renovados todo mês.`],
-    ['O que tem no plano grátis?', 'Salas de até 10 pessoas, quizzes e jogos ilimitados, todos os modos e visuais, pódio e sorteio. O jogo usa as cores do Quiddo; em Corporativo e Escola, o nome do quiz aparece na tela.'],
+    ['O que tem no plano grátis?', 'Salas de até 20 pessoas, quizzes e jogos ilimitados, todos os modos e visuais, pódio e sorteio. O jogo usa as cores do Quiddo; em Corporativo e Escola, o nome do quiz aparece na tela.'],
     ['Posso usar o logo e a cor da minha marca?', 'Sim, no Passe 7 dias e na Assinatura Premium, nos modos Corporativo e Escola. O logo e a cor aparecem na tela principal e nos celulares. Se você liberar com a sala aberta, a marca aparece na hora.'],
     ['Como funcionam os créditos de Quiz com IA?', `Nos dois períodos de pagamento, você tem ${SUBSCRIPTION_AI_CREDITS.text} créditos de texto e ${SUBSCRIPTION_AI_CREDITS.pdf} de PDF por mês, em saldos separados. Cada geração concluída usa 1 crédito do tipo escolhido; editar, salvar e reabrir não gastam crédito. Os créditos não acumulam. No pagamento anual, o saldo renova todo mês a partir da data de início do período pago, sem nova cobrança.`],
-    ['Preciso pagar antes de criar o quiz?', 'Não. Crie o quiz e abra a sala de graça. Se aparecerem mais de 10 pessoas, a sala de espera mostra o botão para liberar até 200, sem fechar a sala.'],
+    ['Preciso pagar antes de criar o quiz?', 'Não. Crie o quiz e abra a sala de graça. Se aparecerem mais de 20 pessoas, a sala de espera mostra o botão para liberar até 60, sem fechar a sala.'],
     ['Como eu pago?', e.ligado
       ? `A assinatura é no cartão: R$ ${m} por mês${e.temAnual ? ` ou R$ ${a} por ano` : ''}, com renovação automática. O Passe de 7 dias custa R$ ${s}, pago uma vez, no Pix ou no cartão.`
       : 'Em simulação, o Pix é de teste e não cobra dinheiro.'],
@@ -157,7 +157,7 @@ export function perguntasPlanos(e: PrecosEstado): [string, string][] {
     ['E se eu trocar de computador?', 'Depois do pagamento você recebe um código. Use "Já paguei, tenho um código" em qualquer aparelho, com o código ou com o e-mail do pagamento.'],
     ['Quem joga precisa pagar?', 'Não. Só quem abre a sala. A turma entra pelo celular, sem cadastro e sem baixar app.'],
     ['E se eu desistir?', 'Devolvemos o valor em até 7 dias depois do pagamento.'],
-    ['Mais de 200 pessoas?', 'Estamos preparando salas maiores para eventos. Por enquanto, cada sala vai até 200.'],
+    ['Mais de 60 pessoas?', 'Cada sala vai até 60. Para um evento maior, abra uma sala por mesa ou por equipe, ou jogue em duplas, com um celular por dupla.'],
   ];
 }
 
@@ -184,7 +184,7 @@ export function precosHtml(e: PrecosEstado) {
           <h2>Assinatura Premium</h2>
           <p class="pc-sub">Os mesmos benefícios, pagando por ano ou por mês.</p>
           ${periodo}
-          ${pessoas(200)}
+          ${pessoas(60)}
           ${preco}
           <ul><li>${OK}Jogos ilimitados</li><li>${OK}Sua marca: logo e cor</li><li>${OK}Use em qualquer aparelho</li><li>${IA}<span><strong>Quiz com IA</strong><br><small>${SUBSCRIPTION_AI_CREDITS.text} créditos para texto e ${SUBSCRIPTION_AI_CREDITS.pdf} para PDF por mês</small></span></li><li>${OK}Novos créditos a cada mês</li><li>${OK}Renova sozinha; cancele quando quiser em Minha conta</li></ul>
           <button type="button" class="btn" data-plano="${per}">Assinar o ${per === 'anual' ? 'Anual' : 'Mensal'}</button>
@@ -192,7 +192,7 @@ export function precosHtml(e: PrecosEstado) {
         <article class="pc">
           <span class="selo selo-avulso">Avulso</span>
           <h2>Passe 7 dias</h2>
-          ${pessoas(200)}
+          ${pessoas(60)}
           <span class="pc-oferta">Oferta de lançamento</span>
           <p class="pc-preco">R$ ${esc(s)}</p>
           <p class="pc-sub">Pagamento único, sem renovação.</p>
@@ -201,7 +201,7 @@ export function precosHtml(e: PrecosEstado) {
         </article>
         <article class="pc">
           <h2>Grátis</h2>
-          ${pessoas(10)}
+          ${pessoas(20)}
           <p class="pc-preco">R$ 0</p>
           <ul><li>${OK}Quizzes e jogos ilimitados</li><li>${OK}Todos os modos, visuais e o pódio</li></ul>
           <a class="btn sec" href="/criar" data-link>Criar meu quiz</a>
@@ -212,7 +212,7 @@ export function precosHtml(e: PrecosEstado) {
         <p class="small">Vendido por Beyond the Work · CNPJ 69.746.447/0001-00.</p>
       </section>`;
 }
-export const precosTopo = () => `<section class="hero"><h1>Planos</h1><p>Comece grátis. Para mais de 10 pessoas ou para usar a sua marca, assine o Premium ou use o Passe 7 dias.</p></section>
+export const precosTopo = () => `<section class="hero"><h1>Planos</h1><p>Comece grátis. Para mais de 20 pessoas ou para usar a sua marca, assine o Premium ou use o Passe 7 dias.</p></section>
       <p class="oferta-faixa" role="note"><strong>Oferta especial de lançamento</strong><span>Estes preços valem por tempo limitado e vão subir em breve.</span></p>`;
 
 // ---------- privacidade ----------
@@ -330,7 +330,7 @@ export function appJsonLd(e: PrecosEstado = estadoPadrao()) {
     description: PAGINAS['/'].descricao,
     inLanguage: 'pt-BR',
     offers: [
-      oferta('Grátis, salas de até 10 pessoas', '0.00'),
+      oferta('Grátis, salas de até 20 pessoas', '0.00'),
       ...(e.temAnual ? [oferta('Assinatura Premium Anual', preco(e.preco('anual')), mensal('ANN', e.preco('anual')))] : []),
       oferta('Assinatura Premium Mensal', preco(e.preco('mensal')), mensal('MON', e.preco('mensal'))),
       oferta('Passe 7 dias', preco(e.preco('semana'))),

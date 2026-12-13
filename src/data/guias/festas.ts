@@ -128,7 +128,7 @@ export const FESTAS: Guia[] = [
     faq: [
       ['Quantas perguntas colocar no quiz de Natal em família?', 'De 15 a 20. Com cerca de um minuto por pergunta, contando leitura, revelação e ranking, o jogo dura uns 15 a 20 minutos e acaba antes de a turma cansar.'],
       ['Precisa baixar aplicativo para jogar?', 'Não. A pergunta aparece na TV ou no computador e cada pessoa responde no navegador do celular, com o código de 4 letras ou o QR code. Ninguém precisa de cadastro.'],
-      ['Quantas pessoas podem jogar de graça?', 'A sala grátis vai até 10 pessoas. Em família grande, jogue em duplas, com um celular por dupla, ou use um plano pago, com salas de até 200 pessoas.'],
+      ['Quantas pessoas podem jogar de graça?', 'A sala grátis vai até 20 pessoas. Em família grande, jogue em duplas, com um celular por dupla, ou use um plano pago, com salas de até 60 pessoas.'],
       ['Dá para jogar com parentes que estão longe?', 'Sim. Abra a tela do anfitrião no computador, compartilhe na chamada de vídeo e mande o link da sala no grupo. Quem está longe vê a pergunta na chamada e responde pelo celular.'],
     ],
   },
@@ -281,7 +281,7 @@ export const FESTAS: Guia[] = [
   {
     slug: 'quiz-de-confraternizacao-de-fim-de-ano',
     titulo: 'Quiz de confraternização da empresa: 30 perguntas',
-    resumo: 'Perguntas sobre a empresa, o ano do time e o fim de ano, com respostas, e um roteiro para jogar na confraternização de fim de ano com até 200 pessoas',
+    resumo: 'Perguntas sobre a empresa, o ano do time e o fim de ano, com respostas, e um roteiro para jogar na confraternização de fim de ano com até 60 pessoas',
     publico: 'festas',
     corpo: `
 <p>A confraternização de fim de ano da empresa tem um risco conhecido: cada grupinho conversa no seu canto e metade da equipe vai embora cedo. Um quiz ao vivo resolve isso. Todo mundo olha para o mesmo telão, responde pelo celular e torce junto. Funciona no salão de festas, no restaurante e numa chamada com quem está em casa.</p>
@@ -345,8 +345,8 @@ export const FESTAS: Guia[] = [
 <p>Explique a regra em uma frase: errou, zero; acertou, de 500 a 1000 pontos, e quanto mais rápido, mais pontos. Depois de cada pergunta, o ranking mostra quem subiu. Depois da última, o pódio aparece do 3º para o 1º lugar, com suspense. Chame os três para a foto.</p>
 <h2>Equipe grande ou espalhada</h2>
 <ul>
-<li><strong>Até 10 pessoas:</strong> a sala grátis resolve.</li>
-<li><strong>De 11 a 200 pessoas:</strong> use um plano pago. O Passe 7 dias cobre a semana da festa. Veja os <a href="/precos" data-link>planos para até 200 pessoas</a>.</li>
+<li><strong>Até 20 pessoas:</strong> a sala grátis resolve.</li>
+<li><strong>De 21 a 60 pessoas:</strong> use um plano pago. O Passe 7 dias cobre a semana da festa. Veja os <a href="/precos" data-link>planos para até 60 pessoas</a>.</li>
 <li><strong>Por mesa:</strong> outra saída é jogar em equipes, com um celular por mesa. A disputa entre mesas também anima.</li>
 <li><strong>Parte do time em casa:</strong> compartilhe a tela do anfitrião na chamada de vídeo e mande o link da sala no chat. Quem está longe responde pelo celular, junto com quem está no salão.</li>
 </ul>
@@ -359,7 +359,7 @@ export const FESTAS: Guia[] = [
 <h2>Prêmios</h2>
 <p>Prepare um prêmio para cada lugar do pódio e feche com o sorteio, que pode ser entre todos ou só entre quem pontuou. Vale-presente, cesta de Natal, uma folga extra, se a empresa topar, ou um troféu divertido como "Mais Rápido da Firma". Mais ideias em <a href="/guias/premios-e-sorteio" data-link>prêmios e sorteio</a>. Se a festa tem troca de presentes, veja as <a href="/guias/perguntas-para-amigo-secreto" data-link>perguntas para amigo secreto</a>. Para o RH que quer mais atividades, há as <a href="/guias/dinamicas-de-fim-de-ano-para-equipe" data-link>dinâmicas de fim de ano para equipe</a>.</p>`,
     faq: [
-      ['Quantas pessoas podem jogar o quiz da confraternização?', 'A sala grátis vai até 10 pessoas. Com um plano pago, cada sala recebe até 200. Outra saída é jogar por mesa, com um celular para cada grupo.'],
+      ['Quantas pessoas podem jogar o quiz da confraternização?', 'A sala grátis vai até 20 pessoas. Com um plano pago, cada sala recebe até 60. Outra saída é jogar por mesa, com um celular para cada grupo.'],
       ['Dá para colocar o logo da empresa no quiz?', 'Sim. No modo Corporativo, o nome e o logo da empresa aparecem no telão e no celular de cada participante.'],
       ['Funciona com parte da equipe em home office?', 'Sim. Compartilhe a tela do anfitrião na chamada de vídeo e mande o link da sala no chat. Todos respondem pelo celular, no salão ou em casa.'],
       ['Quanto tempo dura o quiz na festa?', 'Com 15 a 20 perguntas, uns 15 a 20 minutos. É o bastante para animar sem atrasar o jantar.'],
@@ -432,7 +432,7 @@ export const FESTAS: Guia[] = [
       ['Que horas fazer o quiz no Réveillon?', 'Por volta das 22h30. Com 15 a 20 perguntas, o jogo dura uns 20 minutos e termina antes da contagem regressiva, sem atrapalhar a virada.'],
       ['Como montar perguntas de retrospectiva do ano?', 'Peça no grupo as fotos e as histórias do ano, escolha as que todo mundo lembra e confira a resposta certa com quem estava lá. Alternativas parecidas deixam o jogo justo.'],
       ['Dá para jogar com amigos em cidades diferentes?', 'Sim. Compartilhe a tela do anfitrião na chamada de vídeo e mande o link da sala no grupo. Cada pessoa responde pelo celular, de onde estiver.'],
-      ['Quantas pessoas podem jogar de graça?', 'Até 10 por sala no plano grátis. Para festas maiores, há planos com salas de até 200 pessoas.'],
+      ['Quantas pessoas podem jogar de graça?', 'Até 20 por sala no plano grátis. Para festas maiores, há planos com salas de até 60 pessoas.'],
     ],
   },
   {
@@ -603,6 +603,6 @@ export const FESTAS: Guia[] = [
 <li><strong>Tempo de 20 segundos:</strong> no chá tem avó, tio e criança. Dê tempo para todo mundo ler.</li>
 <li><strong>Teste antes:</strong> abra a sala e jogue sozinho pelo celular uma vez, para conferir as respostas marcadas.</li>
 </ul>
-<p>Monte o quiz do chá no Quiddo, abra a sala e mande o convite no grupo da família pelo WhatsApp. Até 10 pessoas, é de graça.</p>`,
+<p>Monte o quiz do chá no Quiddo, abra a sala e mande o convite no grupo da família pelo WhatsApp. Até 20 pessoas, é de graça.</p>`,
   },
 ];

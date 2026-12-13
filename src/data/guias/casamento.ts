@@ -151,7 +151,7 @@ export const CASAMENTO: Guia[] = [
 <li>O último colocado faz um brinde (com o que quiser no copo).</li>
 </ul>
 <h2>O final no pódio</h2>
-<p>O pódio revela do 3º para o 1º lugar, com suspense. Se um dos noivos estiver lá, ótimo. Se não estiver, melhor ainda: é a foto mais engraçada da noite. Depois, aproveite o sorteio de prêmios para distribuir lembrancinhas entre os convidados. Até 200 pessoas cabem na sala, então ninguém fica de fora.</p>`,
+<p>O pódio revela do 3º para o 1º lugar, com suspense. Se um dos noivos estiver lá, ótimo. Se não estiver, melhor ainda: é a foto mais engraçada da noite. Depois, aproveite o sorteio de prêmios para distribuir lembrancinhas entre os convidados. Até 60 pessoas cabem na sala, então ninguém fica de fora.</p>`,
   },
   {
     slug: '30-perguntas-sobre-o-casal',
@@ -291,7 +291,7 @@ export const CASAMENTO: Guia[] = [
       ['Quem deve escrever as perguntas do quiz do casal?', 'Alguém próximo dos dois, como uma irmã ou um padrinho. Se a surpresa não importa, o próprio casal pode responder a lista. Em todo caso, o casal aprova o que vai aparecer na TV.'],
       ['O casal também pode jogar?', 'Pode. Os dois entram com o celular, como qualquer convidado. Fica ainda mais divertido quando a sogra acerta mais que o próprio casal.'],
       ['Qual modo e qual visual usar?', 'Amigos & família, com o visual Amor. O relógio do "Prepare-se" vira um coração e a troca de pergunta ganha uma cortina de corações.'],
-      ['Quantas pessoas podem jogar?', 'Até 10 na sala grátis. Família grande pode jogar em duplas ou usar um plano pago, com salas de até 200 pessoas.'],
+      ['Quantas pessoas podem jogar?', 'Até 20 na sala grátis. Família grande pode jogar em duplas ou usar um plano pago, com salas de até 60 pessoas.'],
     ],
   },
   {
@@ -329,7 +329,7 @@ export const CASAMENTO: Guia[] = [
 <li><strong>Antes do pico da música.</strong> Com o som alto, ninguém escuta o anfitrião.</li>
 <li><strong>Com a TV em lugar visível.</strong> Teste o projetor ou a TV antes. O código de 4 letras e o QR code precisam aparecer bem.</li>
 </ol>
-<p>Avise a turma: "Daqui a cinco minutos tem quiz, peguem o celular". Não precisa de cadastro nem de app, então a entrada é rápida. Até 200 pessoas cabem na mesma sala.</p>
+<p>Avise a turma: "Daqui a cinco minutos tem quiz, peguem o celular". Não precisa de cadastro nem de app, então a entrada é rápida. Até 60 pessoas cabem na mesma sala.</p>
 <h2>4. Prendas leves e opcionais</h2>
 <p>Prenda boa é a que todo mundo ri, inclusive quem paga. Sempre opcional, sem bebida como obrigação e sem expor ninguém.</p>
 <ul>

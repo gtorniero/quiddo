@@ -13,7 +13,7 @@ npm install
 npm run dev        # site + servidor das salas em http://localhost:5173
 npm test           # testes dos pontos e das fases do jogo
 npm run typecheck  # checa os tipos do site e do servidor
-npm run simular -- http://localhost:5173 200 5   # 200 jogadores robôs numa sala local, 5 perguntas
+npm run simular -- http://localhost:5173 60 5   # 60 jogadores robôs numa sala local, 5 perguntas
 ```
 
 Para testar com o celular na mesma rede Wi-Fi: `npm run dev -- --host` e abra no celular o endereço "Network" que aparece no terminal.
@@ -41,7 +41,7 @@ Quem prepara o quiz no celular toca em "Mandar para o computador" (painel "Abrir
 
 ## Quantas pessoas vão jogar
 
-No painel "Abrir a sala", a pergunta "Quantas pessoas vão jogar?" (até 10, 11 a 30, 31 a 100, mais de 100) é opcional e fica guardada só neste navegador, por quiz. Acima de 10, mostra antes do evento o Passe 7 dias (um evento) e a assinatura (quem faz quiz sempre), com os preços de `/api/cobranca`, e o botão "Liberar até 200 pessoas". Quem já tem plano vê "Tudo certo".
+No painel "Abrir a sala", a pergunta "Quantas pessoas vão jogar?" (até 20, 21 a 60, mais de 60) é opcional e fica guardada só neste navegador, por quiz. Acima de 20, mostra antes do evento o Passe 7 dias (um evento) e a assinatura (quem faz quiz sempre), com os preços de `/api/cobranca`, e o botão "Liberar até 60 pessoas". Quem já tem plano vê "Tudo certo".
 
 ## Personagens
 
@@ -80,11 +80,11 @@ Entre as rodadas: a contagem do "Prepare-se" é o olho do tucano; a pergunta que
 
 Os bichos piscam e respiram na sala de espera e no pódio, entram como figurinhas com sombra dura e ganham molduras de conquista: chamas (sequência de 3 acertos), raio (o mais rápido da pergunta) e louros dourados (quem lidera).
 
-Limites: até 200 jogadores por sala, 50 perguntas por quiz, apelido de até 18 letras.
+Limites: até 60 jogadores por sala, 50 perguntas por quiz, apelido de até 18 letras.
 
 ## Publicar no Cloudflare (plano gratuito)
 
-O plano gratuito do Cloudflare roda tudo, inclusive as salas ao vivo: até 100 mil requisições e 13 mil GB-s de sala aberta por dia, algo como 50 partidas de 200 pessoas. Se passar disso, o site para até o dia seguinte; aí vale assinar o Workers Paid (US$ 5 por mês), sem mudar nada no código.
+O plano gratuito do Cloudflare roda tudo, inclusive as salas ao vivo: até 100 mil requisições e 13 mil GB-s de sala aberta por dia, algo como 50 partidas de 60 pessoas. Se passar disso, o site para até o dia seguinte; aí vale assinar o Workers Paid (US$ 5 por mês), sem mudar nada no código.
 
 ### Caminho recomendado: publicar direto do GitHub
 
@@ -121,9 +121,9 @@ Mesmo modelo do Retrozap. Os planos estão em `/precos`:
 
 | Plano | Preço | O que libera |
 | --- | --- | --- |
-| Grátis | R$ 0 | Salas de até 10 pessoas, todos os modos e visuais, com as cores do Quiddo e o nome do quiz |
-| Passe 7 dias (avulso) | R$ 14,99 (`PRECOS.semana`) | Salas de até 200 pessoas e a sua marca (logo e cor), jogos ilimitados por 7 dias; Pix ou cartão |
-| Assinatura Mensal | R$ 12,90/mês (`PRECOS.mensal`, id do Stripe em `STRIPE_PRECO_ID.mensal`) | Salas de até 200 e a sua marca, renova a cada mês; só cartão |
+| Grátis | R$ 0 | Salas de até 20 pessoas, todos os modos e visuais, com as cores do Quiddo e o nome do quiz |
+| Passe 7 dias (avulso) | R$ 14,99 (`PRECOS.semana`) | Salas de até 60 pessoas e a sua marca (logo e cor), jogos ilimitados por 7 dias; Pix ou cartão |
+| Assinatura Mensal | R$ 12,90/mês (`PRECOS.mensal`, id do Stripe em `STRIPE_PRECO_ID.mensal`) | Salas de até 60 e a sua marca, renova a cada mês; só cartão |
 | Assinatura Anual | R$ 99/ano, mostrado como R$ 99/ano com "equivale a R$ 8,25 por mês" (`PRECOS.anual`, id do Stripe em `STRIPE_PRECO_ID.anual`) | Os mesmos benefícios do Mensal, renova a cada ano; só cartão. Só aparece com o preço anual configurado |
 
 **Mudar preços:** todos os valores ficam em `shared/precos.mjs` (`PRECOS`): servidor, site, páginas pré-renderizadas e a conferência da assinatura do Quiz com IA leem daqui. Para Mensal e Anual, crie antes no Stripe um preço novo com o mesmo valor e troque o id em `STRIPE_PRECO_ID` (mesmo arquivo) e em `STRIPE_PRECO_MENSAL_ID`/`STRIPE_PRECO_ANUAL_ID` no `wrangler.jsonc`; o teste `tests/precos.test.ts` confere que os ids batem e que nenhum preço ficou escrito à mão no código. Os testes de cobrança (`billing-tests/`, `tests-pdf/`) leem os valores de `PRECOS`; só `tests/seo.test.ts` tem os textos da página de planos escritos por extenso. As antigas variáveis de painel `PRECO_*` não valem mais. **Oferta da sala cheia:** o Passe 7 dias com desconto (`PRECOS.oferta`, hoje R$ 12,90 em vez de R$ 14,99) nunca pode ficar mais barato que a assinatura Mensal; `tests/precos.test.ts` confere. É o mesmo valor do Mensal, no Pix e sem precisar de conta, para liberar a sala na hora.
@@ -132,9 +132,9 @@ Mesmo modelo do Retrozap. Os planos estão em `/precos`:
 
 Na assinatura, o período pago vale até o fim: cancelar só impede a próxima renovação. O preço no Stripe tem que ser igual ao do site (o servidor confere e recusa se não bater).
 
-**É uma única assinatura Premium, com exatamente os mesmos benefícios no Mensal e no Anual.** Os dois incluem salas de até 200 pessoas, a sua marca (logo e cor), jogos ilimitados e, a cada mês, 5 créditos de texto e 2 de PDF em saldos separados, sem acúmulo. No Anual, a cota renova mensalmente durante o ano já pago, sem nova cobrança. Só mudam o preço e a frequência de pagamento. A cota comum é definida em `shared/ai-credits.mjs`.
+**É uma única assinatura Premium, com exatamente os mesmos benefícios no Mensal e no Anual.** Os dois incluem salas de até 60 pessoas, a sua marca (logo e cor), jogos ilimitados e, a cada mês, 5 créditos de texto e 2 de PDF em saldos separados, sem acúmulo. No Anual, a cota renova mensalmente durante o ano já pago, sem nova cobrança. Só mudam o preço e a frequência de pagamento. A cota comum é definida em `shared/ai-credits.mjs`.
 
-**Janela de pagamento:** só os planos, o e-mail, os botões de pagar, "Continuar grátis, até 10 pessoas" (fecha a janela) e o link "Dúvidas? Veja as perguntas frequentes" (abre `/precos#perguntas` em outra aba). Regras de renovação e devolução ficam nas perguntas frequentes, não na janela.
+**Janela de pagamento:** só os planos, o e-mail, os botões de pagar, "Continuar grátis, até 20 pessoas" (fecha a janela) e o link "Dúvidas? Veja as perguntas frequentes" (abre `/precos#perguntas` em outra aba). Regras de renovação e devolução ficam nas perguntas frequentes, não na janela.
 
 **Oferta da sala cheia:** quando alguém tenta entrar na sala grátis cheia, o celular dessa pessoa fica esperando (e entra sozinho quando liberar). A TV mostra só quantos estão esperando e um QR, sem preço na frente de todo mundo. O QR abre `/pagar/{CODIGO}` no celular de quem organiza, com a oferta do Passe 7 dias (`PRECOS.oferta`). A chave do QR (`pagar`, diferente da chave do anfitrião) só serve para pagar e liberar aquela sala: depois do pagamento, o celular pede `POST /api/salas/{CODIGO}/liberar` e o servidor confere o código. O servidor também confere na própria sala: chave certa, sala grátis e gente esperando. Na TV, "Pagar neste aparelho" abre a mesma janela ali.
 
@@ -142,21 +142,21 @@ Na assinatura, o período pago vale até o fim: cancelar só impede a próxima r
 
 **Fim do jogo:** a TV mostra "E o próximo quiz?" (salvar na conta, criar outro e uma linha sobre o Premium, sem preço). O celular de cada jogador tem "Compartilhar meu resultado", que gera no aparelho uma imagem 9:16 com o pódio, a posição e quiddo.com.br (`src/lib/cartao.ts`) para o Status ou os Stories.
 
-O quiz é criado e a sala abre de graça; o pagamento só aparece quando a pessoa quer mais de 10 (no editor, na sala de espera ou na página de preços). Mensal e Anual são assinaturas no cartão, com renovação automática e cancelamento em Minha conta; o Passe de 7 dias é avulso.
+O quiz é criado e a sala abre de graça; o pagamento só aparece quando a pessoa quer mais de 20 (no editor, na sala de espera ou na página de preços). Mensal e Anual são assinaturas no cartão, com renovação automática e cancelamento em Minha conta; o Passe de 7 dias é avulso.
 
 - **Pix** pelo Mercado Pago. **Cartão, Apple Pay e Google Pay** pelo Stripe Checkout.
 - Quem paga recebe um código `QD-XXXX-XXXX`, guardado no navegador. Em outro aparelho, a pessoa usa "Já paguei, tenho um código" com o código ou o e-mail do pagamento.
-- O código vale até o fim do plano (coluna `expira`) e pode ser usado no editor (antes de abrir a sala) ou na sala de espera ("Liberar até 200 pessoas"), mesmo com a sala já cheia.
+- O código vale até o fim do plano (coluna `expira`) e pode ser usado no editor (antes de abrir a sala) ou na sala de espera ("Liberar até 60 pessoas"), mesmo com a sala já cheia.
 - As compras ficam no banco D1 `quiddo` (tabela `compras`), criado sozinho no primeiro deploy. O código é sempre conferido no servidor.
 
 A variável `COBRANCA`, mantida no painel da Cloudflare, decide o modo. Consulte `/api/cobranca` para verificar o ambiente publicado:
 
 | Modo | O que acontece |
 | --- | --- |
-| `simulacao` | Vale para todos: salas grátis até 10 pessoas e a página de pagamento no ar, mas o Pix é de mentira (aprova sozinho em 4 segundos) e o cartão não aparece. |
+| `simulacao` | Vale para todos: salas grátis até 20 pessoas e a página de pagamento no ar, mas o Pix é de mentira (aprova sozinho em 4 segundos) e o cartão não aparece. |
 | `teste` | O site fica liberado para todo mundo. Para testar a cobrança, abra `/criar?teste_cobranca=1`. Sem `MP_TOKEN`, o Pix é simulado. |
-| `ligada` | Cobrança de verdade: salas grátis até 10 pessoas; só códigos pagos com a cobrança ligada liberam 200. |
-| `desligada` | Sem cobrança, salas de até 200 para todos. |
+| `ligada` | Cobrança de verdade: salas grátis até 20 pessoas; só códigos pagos com a cobrança ligada liberam 60. |
+| `desligada` | Sem cobrança, salas de até 60 para todos. |
 
 ### Ligar o pagamento de verdade
 
@@ -221,7 +221,7 @@ Como o pixel roda no iframe, a Meta registra a URL `/medicao`; o caminho real va
 
 Desde 14/11/2026 também mostra se o jogo foi de verdade (só números, sem nomes): `ensaios`, `jogos_com_turma` (3 pessoas ou mais), `jogos_concluidos`, `tamanho_0`, `tamanho_1`, `tamanho_2a4`, `tamanho_5a10`, `tamanho_11mais`, `fechadas_por_inatividade`, `reabertas`, `entradas_recusadas` (com o motivo em `recusa_nao_encontrada`, `recusa_comecou`, `recusa_cheia`, `recusa_pausada` e `recusa_removido`), `sala_cheia`, `oferta_paga`, `liberadas` e `internas`. Os bichos de teste não contam como pessoas. Salas abertas com o cookie `btw_interno=1` (equipe) só entram em `internas`. A lista fica em `worker/uso.ts` (`CONTADORES`).
 
-Cada sala aguenta 200 pessoas com folga (testado no site no ar). Sala em que ninguém mexe por 20 minutos e sem a tela do anfitrião aberta pausa e avisa as telas; o anfitrião reabre com o mesmo código. Com 1000, hoje não: as entradas e as atualizações durante a pergunta vão para todos de uma vez e o servidor atrasa.
+Cada sala aguenta 60 pessoas com folga (testado no site no ar). Sala em que ninguém mexe por 20 minutos e sem a tela do anfitrião aberta pausa e avisa as telas; o anfitrião reabre com o mesmo código. Com 1000, hoje não: as entradas e as atualizações durante a pergunta vão para todos de uma vez e o servidor atrasa.
 
 ## Referência
 

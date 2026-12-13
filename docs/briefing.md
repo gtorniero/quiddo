@@ -70,7 +70,7 @@ Quero tudo no **Cloudflare**, barato e simples, com o código no GitHub.
 - **Tempo real**: Cloudflare **Workers + Durable Objects**, um Durable Object por sala, comunicação por **WebSocket**. O Durable Object guarda o estado da sala (perguntas, jogadores, respostas, pontos) e é a fonte da verdade.
 - **Hospedagem**: um único projeto Worker servindo os arquivos estáticos (assets) e a API/WebSocket, publicado com `wrangler deploy`.
 - **Persistência**: o quiz fica no localStorage do anfitrião; a sala só existe enquanto o jogo dura (apague o estado da sala 2 horas depois do fim).
-- **Capacidade**: testar com 200 jogadores simultâneos por sala.
+- **Capacidade**: testar com 60 jogadores simultâneos por sala.
 - **QR code**: biblioteca pequena (ex.: `qrcode`).
 - Sem coleta de dados pessoais além do apelido. Sem cookies de rastreio.
 
@@ -109,7 +109,7 @@ Fonte de texto e títulos: **Figtree** no Corporativo. No Amigos & família: **F
 3. **Jogo**: perguntas, timer do servidor, respostas, revelação, pontuação, ranking, pódio, sorteio.
 4. **Editor e temas**: editor completo, pacotes prontos, dois temas, `{A}`/`{B}`, Sua marca (nome, cor, logo).
 5. **Acabamento**: QR code, convite do WhatsApp, home, guias, rodapé, estados vazios e de erro ("Sala não encontrada", "O quiz já começou", "A conexão caiu, reconectando…").
-6. **Testes**: testes do cálculo de pontos e das transições de fase; um script que simula 200 jogadores entrando e respondendo numa sala local; teste manual em celular.
+6. **Testes**: testes do cálculo de pontos e das transições de fase; um script que simula 60 jogadores entrando e respondendo numa sala local; teste manual em celular.
 7. **Publicação**: deploy no Cloudflare e instruções no README para ligar meu domínio.
 
 Em cada etapa: faça commits pequenos com mensagens claras em português, e no fim me diga o que funciona, o que falta e como testar.

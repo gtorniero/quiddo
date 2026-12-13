@@ -15,7 +15,7 @@ export const EMPRESAS: Guia[] = [
 <li>O time entra pelo celular, sem cadastro e sem baixar app. Cada um escolhe um bicho do Brasil e um apelido.</li>
 <li>Você avança o jogo com a seta do teclado ou com o passador de slides.</li>
 </ol>
-<p>Cabem até 200 pessoas na mesma sala. Dá para fazer com a convenção inteira de uma vez.</p>
+<p>Cabem até 60 pessoas na mesma sala. Na convenção grande, jogue por equipe: um celular por mesa.</p>
 <h2>Um roteiro em três rodadas</h2>
 <p>Separe o quiz em blocos curtos, espalhados pelo dia. Três rodadas de 5 a 7 perguntas funcionam bem.</p>
 <p><strong>Rodada 1: produto</strong></p>
@@ -252,7 +252,7 @@ export const EMPRESAS: Guia[] = [
 <p>Gincana e feira de ciências reúnem muita gente: alunos de várias turmas, professores, pais e avós. Um quiz ao vivo coloca todo mundo no mesmo jogo, na mesma tela. Ninguém precisa de cadastro nem de app, só do celular.</p>
 <h2>Por que funciona em evento grande</h2>
 <ul>
-<li>Cabem até 200 pessoas por sala.</li>
+<li>Cabem até 60 pessoas por sala.</li>
 <li>A entrada é por um código de 4 letras ou um QR code na tela.</li>
 <li>Cada participante escolhe um bicho do Brasil e um apelido. Vovó vira capivara, o diretor vira tucano.</li>
 <li>O tema Escola leva o nome, a cor e o logo da escola para a tela.</li>
@@ -398,7 +398,7 @@ export const EMPRESAS: Guia[] = [
     faq: [
       ['Quantas perguntas usar no quiz da SIPAT?', 'De 10 a 15. O jogo dura uns 15 minutos e cabe no intervalo entre as palestras. Guarde as outras para repetir o quiz em outro turno ou no DDS.'],
       ['Dá para fazer o quiz com quem não tem celular?', 'Sim. Jogue em equipes, com um celular por grupo, ou use tablets da empresa. A pergunta aparece no telão para todos.'],
-      ['Quantas pessoas podem jogar ao mesmo tempo?', 'A sala grátis vai até 10 pessoas. Com um plano pago, cada sala recebe até 200, o suficiente para o auditório inteiro.'],
+      ['Quantas pessoas podem jogar ao mesmo tempo?', 'A sala grátis vai até 20 pessoas. Com um plano pago, cada sala recebe até 60, e, no auditório lotado, dá para jogar por mesa, com um celular por grupo.'],
       ['Quem deve revisar as perguntas?', 'O técnico ou o engenheiro de segurança do trabalho da empresa, ou a CIPA. As normas regulamentadoras mudam, e as perguntas devem seguir a versão em vigor.'],
     ],
   },
@@ -515,7 +515,7 @@ export const EMPRESAS: Guia[] = [
 <li>Use 20 segundos por pergunta: a tela compartilhada chega com um pequeno atraso para algumas pessoas.</li>
 <li>No fim, o pódio aparece do 3º para o 1º lugar. Peça para todo mundo abrir o microfone para comemorar.</li>
 </ol>
-<p>A sala grátis vai até 10 pessoas. Para reuniões maiores, os <a href="/precos" data-link>planos pagos</a> liberam salas de até 200.</p>
+<p>A sala grátis vai até 20 pessoas. Para reuniões maiores, os <a href="/precos" data-link>planos pagos</a> liberam salas de até 60.</p>
 <h2>Dicas para o quebra-gelo online dar certo</h2>
 <ul>
 <li><strong>Todos ao mesmo tempo.</strong> No online, esperar 20 pessoas falarem uma por uma mata a energia. Prefira chat, enquete e quiz.</li>
@@ -753,7 +753,7 @@ export const EMPRESAS: Guia[] = [
 <li><strong>Apelidos:</strong> combine que o apelido é o primeiro nome ou o nome da equipe. Na sala de espera, o professor pode remover um apelido inadequado.</li>
 </ul>
 <h2>Na festa de encerramento, com as famílias</h2>
-<p>Na festa, o quiz vira uma disputa de famílias contra alunos. Projete a sala no pátio ou no auditório e deixe os pais entrarem pelo QR code. Misture perguntas da turma com algumas de revisão: os pais costumam errar as de matemática, e a criançada adora. A sala grátis vai até 10 pessoas. Com muita gente, use um plano pago, com salas de até 200. Veja também <a href="/guias/gincana-e-feira-da-escola" data-link>gincana e feira da escola com quiz</a>.</p>
+<p>Na festa, o quiz vira uma disputa de famílias contra alunos. Projete a sala no pátio ou no auditório e deixe os pais entrarem pelo QR code. Misture perguntas da turma com algumas de revisão: os pais costumam errar as de matemática, e a criançada adora. A sala grátis vai até 20 pessoas. Com muita gente, use um plano pago, com salas de até 60. Veja também <a href="/guias/gincana-e-feira-da-escola" data-link>gincana e feira da escola com quiz</a>.</p>
 <h2>Cuidados</h2>
 <ul>
 <li><strong>Ninguém exposto:</strong> o ranking é festa, não nota. Deixe claro que o quiz não vale ponto na média.</li>
@@ -764,7 +764,7 @@ export const EMPRESAS: Guia[] = [
     faq: [
       ['Pode usar celular na escola para fazer o quiz?', 'A Lei 15.100, de 2025, permite o uso em sala para fins pedagógicos, com orientação do professor. Confira a regra da sua escola. Sem celular, jogue em equipes, com um tablet ou notebook por grupo.'],
       ['Os alunos precisam se cadastrar?', 'Não. Cada aluno ou equipe entra com o código da sala e escolhe um apelido e um bicho. Não há cadastro nem e-mail para jogar.'],
-      ['Quantos alunos podem jogar?', 'A sala grátis vai até 10 jogadores, que podem ser 10 equipes. Para a turma jogar individualmente ou para a festa com as famílias, os planos pagos liberam salas de até 200 pessoas.'],
+      ['Quantos alunos podem jogar?', 'A sala grátis vai até 20 jogadores, que podem ser 20 equipes. Para a turma jogar individualmente ou para a festa com as famílias, os planos pagos liberam salas de até 60 pessoas.'],
       ['Quanto tempo leva o quiz na última aula?', 'Com 20 perguntas, uns 25 minutos, contando a entrada na sala e o pódio. Cabe numa aula de 50 minutos, com tempo para o fechamento.'],
     ],
   },

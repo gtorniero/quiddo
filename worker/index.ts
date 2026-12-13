@@ -73,8 +73,8 @@ const app = {
         return json({ erro: e instanceof Error ? e.message : 'Pedido inválido.' }, 400);
       }
       const hostKey = crypto.randomUUID();
-      // sala grátis: até 10 pessoas e sem logo e cor próprios quando a cobrança está valendo;
-      // com código pago (Passe ou Premium), até 200 e com a marca (shared/game.ts, marcaDaSala)
+      // sala grátis: até 20 pessoas e sem logo e cor próprios quando a cobrança está valendo;
+      // com código pago (Passe ou Premium), até 60 e com a marca (shared/game.ts, marcaDaSala)
       const maxPlayers = !cobrancaVale(env, body.testeCobranca) || (await codigoValido(env, body.acesso)) ? LIMITS.maxPlayers : LIMITS.freePlayers;
       // sala da equipe (cookie btw_interno=1, gravado por ?btw_interno=1): fica fora dos contadores de uso
       const interno = /(?:^|;\s*)btw_interno=1(?:;|$)/.test(req.headers.get('Cookie') || '');

@@ -1,6 +1,6 @@
 import {captureCheckout} from './meta-adapter.mjs';
-// Cobrança do Quiddo, no mesmo modelo do Retrozap. Grátis: salas de até 10 pessoas, com as cores do Quiddo.
-// Pago (Passe 7 dias ou Assinatura Premium, Mensal ou Anual): salas de até 200, quantos jogos quiser e a marca
+// Cobrança do Quiddo, no mesmo modelo do Retrozap. Grátis: salas de até 20 pessoas, com as cores do Quiddo.
+// Pago (Passe 7 dias ou Assinatura Premium, Mensal ou Anual): salas de até 60, quantos jogos quiser e a marca
 // própria (logo e cor). Quem paga recebe um código QD-XXXX-XXXX, guardado no navegador, que também serve em
 // outro aparelho até o fim do plano.
 //   Pix: Mercado Pago (segredo MP_TOKEN). Cartão, Apple Pay e Google Pay: Stripe Checkout (segredo STRIPE_KEY).
@@ -303,7 +303,7 @@ export async function rotaCobranca(req: Request, env: CobrancaEnv, caminho: stri
       processing_mode: 'automatic',
       total_amount: valor,
       external_reference: ref,
-      description: `Quiddo ${PLANOS[plano].nome}: salas com até 200 pessoas`,
+      description: `Quiddo ${PLANOS[plano].nome}: salas com até 60 pessoas`,
       payer: { email },
       transactions: { payments: [{ amount: valor, payment_method: { id: 'pix', type: 'bank_transfer' }, expiration_time: 'PT30M' }] },
     };
@@ -392,7 +392,7 @@ export async function rotaCobranca(req: Request, env: CobrancaEnv, caminho: stri
       'line_items[0][quantity]': '1',
       'line_items[0][price_data][currency]': 'brl',
       'line_items[0][price_data][unit_amount]': String(Math.round(Number(valor) * 100)),
-      'line_items[0][price_data][product_data][name]': `Quiddo ${PLANOS[plano].nome}: salas com até 200 pessoas`,
+      'line_items[0][price_data][product_data][name]': `Quiddo ${PLANOS[plano].nome}: salas com até 60 pessoas`,
       'line_items[0][price_data][product_data][description]': `Jogos ilimitados por ${PLANOS[plano].dias} dias, com o seu código em qualquer aparelho.`,
       success_url: `${origem}${volta}?pagamento=ok&ref=${ref}`,
       cancel_url: `${origem}${volta}?pagamento=volta`,

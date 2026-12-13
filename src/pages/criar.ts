@@ -487,12 +487,13 @@ function mountEditor(main: HTMLElement) {
       ${contaDosQuizzes() ? '' : '<p class="small">Ou <a href="/entrar?volta=/criar">entre com o mesmo e-mail</a> nos dois aparelhos: os quizzes ficam na sua conta.</p>'}</div>`;
   }
 
-  /** "Quantas pessoas vão jogar?": acima de 10, mostra o plano certo antes do evento (dá para pular). */
+  /** "Quantas pessoas vão jogar?": acima do grátis (20), mostra o plano certo antes do evento (dá para pular).
+   *  As chaves guardadas são as antigas ('ate10', '11a30', '100mais'); '31a100' de antes conta como '11a30'. */
   function secPessoas() {
     if (!mostrarPessoas || !cob || !cobrancaValendo(cob)) return '';
     const v = store.get<string>('pessoas:' + q.id, '');
     if (v === 'pular') return '';
-    const ops: [string, string][] = [['ate10', `Até ${cob.gratis}`], ['11a30', '11 a 30'], ['31a100', '31 a 100'], ['100mais', 'Mais de 100']];
+    const ops: [string, string][] = [['ate10', `Até ${cob.gratis}`], ['11a30', `${cob.gratis + 1} a ${cob.pago}`], ['100mais', `Mais de ${cob.pago}`]];
     return `<fieldset class="quantas"><legend>Quantas pessoas vão jogar?</legend>
       <div class="chips" role="group">${ops.map(([k, t]) => `<button type="button" data-act="pessoas" data-v="${k}" aria-pressed="${v === k}">${t}</button>`).join('')}</div>
       ${v ? planoPessoas(v) : '<button type="button" class="linkbtn" data-act="pessoas" data-v="pular">Pular</button>'}</fieldset>`;
@@ -501,25 +502,26 @@ function mountEditor(main: HTMLElement) {
   function planoPessoas(v: string) {
     if (!cob) return '';
     if (v === 'ate10') return `<p class="quantas-ok">A sala grátis dá conta: até ${cob.gratis} pessoas, sem pagar nada.</p>`;
-    if (salasLiberadas(cob)) return `<p class="quantas-ok">Tudo certo: suas salas vão até ${cob.pago} pessoas.</p>`;
+    const muita = v === '100mais' ? `<p class="small">Cada sala vai até ${cob.pago} pessoas. Com mais gente, joguem em duplas (um celular por dupla) ou abram uma sala por mesa.</p>` : '';
+    if (salasLiberadas(cob)) return `<p class="quantas-ok">Tudo certo: suas salas vão até ${cob.pago} pessoas.</p>${muita}`;
     const passe = cob.planos.find((p) => p.id === 'semana');
     const anual = cob.planos.find((p) => p.id === 'anual');
     const mensal = cob.planos.find((p) => p.id === 'mensal');
     const porMes = anual ? (Number(anual.preco.replace(',', '.')) / 12).toFixed(2).replace('.', ',').replace(/,00$/, '') : mensal?.preco.replace(/,00$/, '');
-    const faixa = v === '11a30' ? '11 a 30 pessoas' : v === '31a100' ? '31 a 100 pessoas' : 'mais de 100 pessoas';
+    const faixa = v === '100mais' ? `mais de ${cob.pago} pessoas` : `${cob.gratis + 1} a ${cob.pago} pessoas`;
     return `<div class="quantas-plano"><p><b>Para ${faixa}, a sala grátis não basta</b> (vai até ${cob.gratis}). Libere antes do evento, sem susto na hora:</p>
       <ul>${passe ? `<li><b>Passe 7 dias</b>: R$ ${esc(passe.preco.replace(/,00$/, ''))}, pagamento único, bom para um evento.</li>` : ''}${porMes ? `<li><b>Assinatura Premium</b>: a partir de R$ ${esc(porMes)} por mês, para quem faz quiz sempre (com o quiz com IA).</li>` : ''}</ul>
-      <div class="btnrow"><button type="button" class="btn" data-act="liberar-pessoas">Liberar até ${cob.pago} pessoas</button><button type="button" class="linkbtn" data-act="pessoas" data-v="pular">Decidir depois</button></div></div>`;
+      ${muita}<div class="btnrow"><button type="button" class="btn" data-act="liberar-pessoas">Liberar até ${cob.pago} pessoas</button><button type="button" class="linkbtn" data-act="pessoas" data-v="pular">Decidir depois</button></div></div>`;
   }
 
-  /** Grátis até 10 pessoas por sala; quem pagou (código guardado neste navegador) abre salas de até 200. */
+  /** Grátis até 20 pessoas por sala; quem pagou (código guardado neste navegador) abre salas de até 60. */
   function secPlano() {
     return `<div id="plano">${plano()}</div>`;
   }
   function plano() {
     if (!cobrancaValendo(cob) || !cob) return '';
     const pessoas = store.get<string>('pessoas:' + q.id, '');
-    // quem já disse que vem mais de 10 pessoas vê o plano certo logo acima; aqui não repete
+    // quem já disse que vem mais de 20 pessoas vê o plano certo logo acima; aqui não repete
     if (!meuAcesso() && ['11a30', '31a100', '100mais'].includes(pessoas)) return '';
     const marca = q.tema !== 'festa';
     if (meuAcesso())

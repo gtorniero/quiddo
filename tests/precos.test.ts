@@ -81,7 +81,7 @@ describe('planos: grátis simples, marca no Passe e no Premium', () => {
 
   it('as perguntas explicam o grátis e onde fica a marca', () => {
     const faq = Object.fromEntries(perguntasPlanos(estadoPadrao()));
-    expect(faq['O que tem no plano grátis?']).toContain('até 10 pessoas');
+    expect(faq['O que tem no plano grátis?']).toContain('até 20 pessoas');
     expect(faq['Posso usar o logo e a cor da minha marca?']).toContain('Passe 7 dias e na Assinatura Premium');
   });
 });

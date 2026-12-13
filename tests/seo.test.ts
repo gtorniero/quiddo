@@ -55,7 +55,7 @@ describe('página de planos', () => {
     const app = appJsonLd(e);
     expect(app['@type']).toBe('SoftwareApplication');
     expect(app.offers.map((o) => [o.name, o.price, o.priceCurrency])).toEqual([
-      ['Grátis, salas de até 10 pessoas', '0.00', 'BRL'],
+      ['Grátis, salas de até 20 pessoas', '0.00', 'BRL'],
       ['Assinatura Premium Anual', '99.00', 'BRL'],
       ['Assinatura Premium Mensal', '12.90', 'BRL'],
       ['Passe 7 dias', '14.99', 'BRL'],

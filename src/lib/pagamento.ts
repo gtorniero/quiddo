@@ -1,9 +1,9 @@
 import {metaContext} from './meta-consent';
 import { origem } from './origem';
 // Pagamento no site, no mesmo modelo do Retrozap: Pix (Mercado Pago) ou cartão, Apple Pay e Google Pay
-// (Stripe Checkout). Planos: Assinatura Premium (Mensal ou Anual) e Passe 7 dias, todos com salas de até 200
+// (Stripe Checkout). Planos: Assinatura Premium (Mensal ou Anual) e Passe 7 dias, todos com salas de até 60
 // pessoas, jogos ilimitados e a marca própria (logo e cor). Quem paga recebe um código QD-XXXX-XXXX, guardado
-// neste navegador, que também vale em outro aparelho até o fim do plano. A sala grátis vai até 10, sem logo e cor.
+// neste navegador, que também vale em outro aparelho até o fim do plano. A sala grátis vai até 20, sem logo e cor.
 import { track, trackPurchase, type Sale } from './measurement';
 import { esc } from './dom';
 import { qrSvg } from './qr';
@@ -64,7 +64,7 @@ const limitaGratis = (c: Cobranca) => c.modo === 'ligada' || c.modo === 'simulac
 
 /**
  * Salas liberadas neste navegador: Passe ou Premium guardado aqui, ou servidor sem limite para as salas grátis.
- * Liberadas, as salas vão até 200 pessoas e mostram a marca própria. Sem a resposta do servidor, conta como grátis.
+ * Liberadas, as salas vão até 60 pessoas e mostram a marca própria. Sem a resposta do servidor, conta como grátis.
  * Quem decide de verdade é o servidor, ao abrir e ao liberar a sala.
  */
 export const salasLiberadas = (c: Cobranca | null) => !!meuAcesso() || (!!c && !limitaGratis(c));
@@ -168,7 +168,7 @@ export async function abrirPagamento(volta: string, aoPagar: (codigo: string) =>
   const rodape = '<p class="pg-legal"><a href="/precos#perguntas" target="_blank" rel="noopener">Dúvidas? Veja as perguntas frequentes</a></p>';
   const gratis = contexto === 'ia'
     ? `<button type="button" class="btn sec pg-gratis" data-pg="fechar">Agora não</button>`
-    : `<div class="pg-ou" aria-hidden="true"><span>ou</span></div><button type="button" class="btn sec pg-gratis" data-pg="fechar">Continuar grátis, até ${c?.gratis || 10} pessoas</button>`;
+    : `<div class="pg-ou" aria-hidden="true"><span>ou</span></div><button type="button" class="btn sec pg-gratis" data-pg="fechar">Continuar grátis, até ${c?.gratis || 20} pessoas</button>`;
   const fechar = `<button type="button" class="pg-x" data-pg="fechar" aria-label="Fechar">×</button>`;
 
   const promo = '<details class="pg-promo"><summary>Tenho um código promocional</summary><form class="pg-form" data-pg-promo><label>Código promocional<input name="promo" autocomplete="off" maxlength="80" required></label><button class="btn sec" type="submit">Aplicar código</button><p role="alert" data-promo-error></p></form></details>';
@@ -265,7 +265,7 @@ export async function abrirPagamento(volta: string, aoPagar: (codigo: string) =>
     clearInterval(espera);
     guardaAcesso(a);
     const ate = acessoAte();
-    d.innerHTML = `${fechar}<span class="selo">Pronto!</span><h2 id="pg-t">Quiddo liberado</h2><p>Suas salas agora vão até ${c?.pago || 200} pessoas, com a sua marca${ate ? `, até ${esc(ate)}` : ''}.</p>
+    d.innerHTML = `${fechar}<span class="selo">Pronto!</span><h2 id="pg-t">Quiddo liberado</h2><p>Suas salas agora vão até ${c?.pago || 60} pessoas, com a sua marca${ate ? `, até ${esc(ate)}` : ''}.</p>
       <p class="small">Guarde o seu código para usar em outro aparelho:</p><p class="pg-codigo">${esc(a.codigo)}</p>
       <button type="button" class="btn" data-pg="continuar">Continuar</button>`;
     d.querySelector<HTMLElement>('[data-pg="continuar"]')?.focus();

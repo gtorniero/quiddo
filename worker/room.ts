@@ -74,7 +74,7 @@ export class Room extends DurableObject<Env> {
     return 'ok';
   }
 
-  /** Sala liberada até 200 pessoas (e a marca). Conta no uso se foi a oferta da sala cheia. */
+  /** Sala liberada até 60 pessoas (e a marca). Conta no uso se foi a oferta da sala cheia. */
   private libera(room: G.Room) {
     const oferta = G.esperandoVaga(room) > 0;
     room.maxPlayers = LIMITS.maxPlayers;
@@ -266,7 +266,7 @@ export class Room extends DurableObject<Env> {
         if (ok && room.phase === 'question' && G.everyoneAnswered(room)) G.reveal(room);
         break;
       case 'liberar': {
-        // o anfitrião pagou com a sala aberta: confere o código e libera até 200 pessoas e a marca (logo e cor)
+        // o anfitrião pagou com a sala aberta: confere o código e libera até 60 pessoas e a marca (logo e cor)
         if (G.salaLiberada(room)) ok = true;
         else if (await codigoValido(this.env, msg.codigo)) {
           this.libera(room);

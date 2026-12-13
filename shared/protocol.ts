@@ -31,7 +31,7 @@ export interface CreateRoomBody {
   visual?: Visual; // ausente ou fora do modo = floresta
   brand: Brand; // ignorada no tema festa
   logo: string; // data URL (PNG/JPEG/WebP) ou ''
-  acesso?: string; // código de acesso pago (QD-XXXX-XXXX): libera salas com até 200 pessoas
+  acesso?: string; // código de acesso pago (QD-XXXX-XXXX): libera salas com até 60 pessoas
   testeCobranca?: boolean; // modo teste da cobrança (?teste_cobranca=1)
 }
 
@@ -122,7 +122,7 @@ export interface BaseState {
 
 export interface HostState extends BaseState {
   role: 'host';
-  maxPlayers: number; // 10 na sala grátis, 200 com acesso pago
+  maxPlayers: number; // 20 na sala grátis, 60 com acesso pago
   esperando: number; // sala grátis cheia: quantas pessoas tentaram entrar e estão esperando vaga
   ensaio: boolean; // jogo de ensaio com os bichos de teste
   pagar: string; // chave do QR que abre o pagamento da oferta no celular do anfitrião (só serve para pagar)

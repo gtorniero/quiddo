@@ -58,7 +58,7 @@ export const GERAIS: Guia[] = [
 <li>Peça para todo mundo ligar o som. A comemoração no fim faz parte da graça.</li>
 </ul>
 <h2>Quanto custa</h2>
-<p>Criar o quiz e abrir a sala é grátis, com salas de até 10 pessoas. Para turmas maiores, de até 200 pessoas, existem planos pagos por período. Veja os valores na página de preços.</p>
+<p>Criar o quiz e abrir a sala é grátis, com salas de até 20 pessoas. Para turmas maiores, de até 60 pessoas, existem planos pagos por período. Veja os valores na página de preços.</p>
 <h2>Erros comuns, e como evitar</h2>
 <ul>
 <li><strong>Resposta certa marcada errada.</strong> Antes do evento, abra a sala e jogue sozinho pelo celular, do começo ao fim.</li>
@@ -278,7 +278,7 @@ export const GERAIS: Guia[] = [
 <h2>7. Se alguém cair</h2>
 <p>Acontece: a bateria acaba, o celular troca de rede, alguém fecha o navegador sem querer. Fique tranquilo. A pessoa abre o link de novo, entra na mesma sala e volta com os pontos que já tinha. Avise isso antes de começar, para ninguém entrar em pânico no meio do jogo.</p>
 <h2>8. Tamanho da sala</h2>
-<p>Cada sala recebe até 200 pessoas. Se o seu evento for maior, divida em duas salas ou em dois momentos.</p>
+<p>Cada sala recebe até 60 pessoas. Se o seu evento for maior, divida em duas salas ou em dois momentos.</p>
 <h2>Checklist rápido</h2>
 <ul>
 <li>Tela legível do fundo da sala.</li>

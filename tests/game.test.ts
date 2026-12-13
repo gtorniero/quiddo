@@ -135,17 +135,18 @@ describe('jogadores', () => {
     expect(G.join(room, 'y', 'Extra', T0)).toEqual({ ok: false, code: 'full' });
   });
 
-  it('sala grátis vai até 10 e pode ser liberada até 200', () => {
+  it('sala grátis vai até 20 e pode ser liberada até 60', () => {
     const r = G.newRoom({ code: 'ABCD', hostKey: 'k', theme: 'corp', brand: { name: '', color: '' }, questions: qs, hasLogo: false, now: T0, maxPlayers: LIMITS.freePlayers });
-    for (let i = 0; i < 10; i++) expect(G.join(r, 'g' + i, 'G' + i, T0).ok).toBe(true);
+    for (let i = 0; i < 20; i++) expect(G.join(r, 'g' + i, 'G' + i, T0).ok).toBe(true);
     expect(G.join(r, 'extra', 'Extra', T0)).toEqual({ ok: false, code: 'cheia_gratis' });
     G.join(r, 'extra', 'Extra', T0); // tentar de novo não conta duas vezes
     expect(G.join(r, 'g3', 'G3', T0).ok).toBe(true); // quem já estava volta
-    expect(G.hostView(r, T0).maxPlayers).toBe(10);
+    expect(G.hostView(r, T0).maxPlayers).toBe(20);
     expect(G.hostView(r, T0).esperando).toBe(1);
     r.maxPlayers = LIMITS.maxPlayers;
     expect(G.join(r, 'extra', 'Extra', T0).ok).toBe(true);
     expect(G.hostView(r, T0).esperando).toBe(0);
+    expect(LIMITS.maxPlayers).toBe(60);
   });
 });
 

@@ -15,10 +15,10 @@ function mount(main: HTMLElement) {
     if (!vivo) return;
     if (!email) return navigate('/entrar?volta=/conta', true);
     const plano = acesso
-      ? `<p class="plano liberado"><span class="selo">${esc(NOMES[acesso.plano || ''] || 'Quiddo liberado')}</span> Salas de até 200 pessoas${acesso.expira ? ` até <b>${esc(data(acesso.expira))}</b>` : ''}.</p>
+      ? `<p class="plano liberado"><span class="selo">${esc(NOMES[acesso.plano || ''] || 'Quiddo liberado')}</span> Salas de até 60 pessoas${acesso.expira ? ` até <b>${esc(data(acesso.expira))}</b>` : ''}.</p>
         <p class="small">Código para usar em outro aparelho: <strong class="nowrap">${esc(acesso.codigo)}</strong></p>
         ${acesso.plano === 'mensal' && !assinatura ? '<p class="small">Este Mensal vale 30 dias e não renova automaticamente.</p>' : ''}`
-      : '<p>Você está no plano <b>Grátis</b>: salas de até 10 pessoas.</p><a class="btn auto" href="/precos" data-link>Ver os planos</a>';
+      : '<p>Você está no plano <b>Grátis</b>: salas de até 20 pessoas.</p><a class="btn auto" href="/precos" data-link>Ver os planos</a>';
     const status = assinatura
       ? `<section class="panel conta"><h2>Assinatura no cartão</h2>
         ${assinatura.teste ? '<p class="pg-teste">Ambiente de teste: nenhuma cobrança real.</p>' : ''}

@@ -110,7 +110,7 @@ export const esperandoVaga = (room: Room) => (room.barrados || []).filter((id) =
 
 export const limiteDe = (room: Room) => room.maxPlayers ?? LIMITS.maxPlayers;
 
-/** Sala liberada: Passe 7 dias, Premium ou cobrança que não vale. Libera junto as 200 pessoas e a marca própria. */
+/** Sala liberada: Passe 7 dias, Premium ou cobrança que não vale. Libera junto as 60 pessoas e a marca própria. */
 export const salaLiberada = (room: Room) => limiteDe(room) >= LIMITS.maxPlayers;
 
 /**
@@ -499,7 +499,7 @@ export function hostView(room: Room, now: number, rk: RankRow[] = ranking(room))
 }
 
 /** Troca o personagem de quem já está na sala (o lápis no celular). Mantém o visual único na sala. */
-/** Intervalo mínimo entre dois toques de "Torcer!" do mesmo jogador (protege a TV de 200 celulares de uma vez). */
+/** Intervalo mínimo entre dois toques de "Torcer!" do mesmo jogador (protege a TV de 60 celulares de uma vez). */
 export const TORCER_MS = 250;
 
 /** O jogador pode torcer agora? Só no pódio, só quem está na sala e no máximo 4 toques por segundo. */

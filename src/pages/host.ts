@@ -277,7 +277,7 @@ function mount(main: HTMLElement, code: string) {
       </div>`;
   }
 
-  /** Sala grátis: mostra o limite e o botão para liberar até 200 pessoas. */
+  /** Sala grátis: mostra o limite e o botão para liberar até 60 pessoas. */
   function planoSala(s: HostState) {
     if (s.maxPlayers >= LIMITS.maxPlayers) return '';
     const cheia = s.players.length >= s.maxPlayers;
@@ -373,7 +373,7 @@ function mount(main: HTMLElement, code: string) {
           ? '<a class="btn" href="/criar" data-link>Abrir meus quizzes</a>'
           : '<a class="btn" href="/entrar?volta=/criar" data-link>Salvar este quiz na minha conta</a>'
       }<a class="btn sec" href="/criar?comecar=1" data-link>Criar outro quiz</a></div>
-      ${premium ? '' : '<p class="small">Evento maior vem aí? O Premium libera salas de até 200 pessoas, a sua marca e o quiz com IA. <a href="/precos" data-link>Ver os planos</a></p>'}
+      ${premium ? '' : '<p class="small">Evento maior vem aí? O Premium libera salas de até 60 pessoas, a sua marca e o quiz com IA. <a href="/precos" data-link>Ver os planos</a></p>'}
     </section>`;
   }
 

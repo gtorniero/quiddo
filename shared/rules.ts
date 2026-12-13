@@ -2,8 +2,8 @@
 import type { Brand, CreateRoomBody, Question, Theme, Visual } from './protocol';
 
 export const LIMITS = {
-  maxPlayers: 200,
-  freePlayers: 10, // sala grátis, quando a cobrança está valendo
+  maxPlayers: 60,
+  freePlayers: 20, // sala grátis, quando a cobrança está valendo
   maxQuestions: 50,
   questionText: 200,
   answerText: 80,
@@ -118,7 +118,7 @@ export function visualDoModo(theme: Theme, v: unknown): Visual {
 /**
  * Marca própria (logo e cor) é benefício do Passe 7 dias e da Assinatura Premium, e só existe em Corporativo e
  * Escola. O nome do quiz (o do evento) continua grátis. `liberada`: a sala ou o navegador tem Passe ou Premium,
- * ou a cobrança não vale (aí tudo fica liberado, como as 200 pessoas).
+ * ou a cobrança não vale (aí tudo fica liberado, como as 60 pessoas).
  */
 export const marcaPropria = (theme: Theme, liberada: boolean): boolean => theme !== 'festa' && liberada;
 

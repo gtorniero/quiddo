@@ -57,7 +57,7 @@ export async function drain(db,env,brand,fetcher=fetch){
    else{const terminal=response.status>=400&&response.status<500&&![408,429].includes(response.status);await db.prepare('UPDATE btw_meta_outbox SET state=?,next_try=?,lease=0,last_status=?,error_code=? WHERE id=?').bind(terminal?'rejected':'pending',now+Math.min(3600000,30000*2**Math.min(row.attempts,7)),response.status,Number.isInteger(result?.error?.code)?result.error.code:null,row.id).run()}
   }catch{await db.prepare('UPDATE btw_meta_outbox SET next_try=?,lease=0 WHERE id=?').bind(now+Math.min(3600000,30000*2**Math.min(row.attempts,7)),row.id).run()}
  }
- await db.prepare("UPDATE btw_meta_outbox SET payload='{}' WHERE created<?").bind(now-7*86400000).run();
+ await db.prepare("UPDATE btw_meta_outbox SET payload='{}' WHERE created<? AND payload<>'{}'").bind(now-7*86400000).run();
  await db.prepare('DELETE FROM btw_meta_consent WHERE created<?').bind(now-7*86400000).run();
 }
 
